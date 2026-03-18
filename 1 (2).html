@@ -1,0 +1,717 @@
+<html class="dark" lang="es"><head></head><body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-300">```html
+
+
+
+    <meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Máquina del Éxito - Bonus Variation: Floating Glass</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f42525",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#181111",
+                        "accent-dark": "#392828",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.75rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Manrope", sans-serif
+        }
+        .bg-gradient-dark {
+            background: linear-gradient(180deg, rgba(24, 17, 17, 0.8) 0%, rgba(34, 16, 16, 1) 100%)
+        }
+        .pulse-cta {
+            box-shadow: 0 0 0 0 rgba(244, 37, 37, 0.7);
+            animation: pulse 2s infinite
+        }
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(244, 37, 37, 0.7);
+            } 70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 15px rgba(244, 37, 37, 0);
+            } 100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(244, 37, 37, 0);
+            }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none
+        }
+        .glass-card {
+            background: rgba(57, 40, 40, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(244, 37, 37, 0.1)
+        }
+        @keyframes pulse-soft {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pulse-soft {
+            animation: pulse-soft 3s ease-in-out infinite
+        }
+        .hero-bg {
+            background-image: url(https://pzazphhmyomyechreizy.supabase.co/storage/v1/object/public/Elbio%20Maquina%20del%20Exito/Hero/Generated%20Image%20March%2017,%202026%20-%205_26PM.png)
+        }
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-image: url(https://pzazphhmyomyechreizy.supabase.co/storage/v1/object/public/Elbio%20Maquina%20del%20Exito/Hero/Generated%20Image%20March%2017,%202026%20-%206_26PM.png);
+                background-position: center
+            }
+        }
+        /* Progression Path Styles */
+        .step-path {
+            position: relative;
+        }
+        .step-path::after {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            bottom: 2rem;
+            left: 1.5rem;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, #f42525 20%, #f42525 80%, transparent);
+            z-index: 0;
+        }
+        @media (min-width: 1024px) {
+            .step-path::after {
+                top: 1.5rem;
+                bottom: auto;
+                left: 2rem;
+                right: 2rem;
+                width: auto;
+                height: 2px;
+                background: linear-gradient(to right, transparent, #f42525 15%, #f42525 85%, transparent);
+            }
+        }
+        @keyframes idle-breathing {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 37, 37, 0); }
+            50% { transform: scale(1.02); box-shadow: 0 0 20px 2px rgba(244, 37, 37, 0.3); }
+        }
+        @keyframes shimmer-slide {
+            0% { transform: translateX(-150%) skewX(-25deg); }
+            100% { transform: translateX(150%) skewX(-25deg); }
+        }
+        .cta-button-animated {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: idle-breathing 3s ease-in-out infinite;
+        }
+        .cta-button-animated:hover {
+            transform: scale(1.05) !important;
+            animation-play-state: paused;
+        }
+        .shimmer-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: translateX(-150%) skewX(-25deg);
+            pointer-events: none;
+        }
+        .cta-button-animated:hover .shimmer-effect {
+            animation: shimmer-slide 0.8s ease-out forwards;
+        }
+        .secondary-pulse {
+            animation: idle-breathing-light 3s ease-in-out infinite;
+        }
+        @keyframes idle-breathing-light {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+            50% { transform: scale(1.02); box-shadow: 0 0 15px 1px rgba(255, 255, 255, 0.1); }
+        }
+        .premium-glow {
+            box-shadow: 0 0 40px -10px rgba(244, 37, 37, 0.3);
+            border: 1px solid rgba(244, 37, 37, 0.3);
+        }
+        .glassmorphism-dark {
+            background: rgba(15, 10, 10, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        @keyframes border-glow-pulse {
+            0% { border-color: rgba(244, 37, 37, 0.3); box-shadow: 0 0 20px -5px rgba(244, 37, 37, 0.2); }
+            50% { border-color: rgba(244, 37, 37, 0.8); box-shadow: 0 0 30px 2px rgba(244, 37, 37, 0.4); }
+            100% { border-color: rgba(244, 37, 37, 0.3); box-shadow: 0 0 20px -5px rgba(244, 37, 37, 0.2); }
+        }
+        .animated-glow-border {
+            animation: border-glow-pulse 4s ease-in-out infinite;
+            border-width: 1px;
+            border-style: solid;
+        }
+        /* Floating Glass Styles */
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .bonus-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stagger-1 { transform: translateY(-20px); }
+            .stagger-2 { transform: translateY(20px); }
+            .stagger-3 { transform: translateY(-10px); }
+            .stagger-4 { transform: translateY(30px); }
+        }
+        .glass-float {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-float:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(244, 37, 37, 0.5);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+        }
+        .bonus-number {
+            font-size: 5rem;
+            line-height: 1;
+            font-weight: 900;
+            color: rgba(244, 37, 37, 0.1);
+            position: absolute;
+            top: 0.5rem;
+            right: 1.5rem;
+            user-select: none;
+            transition: color 0.5s;
+            z-index: 0;
+        }
+        .glass-float:hover .bonus-number {
+            color: rgba(244, 37, 37, 0.2);
+        }
+    </style>
+<!-- Announcement Banner -->
+<div class="bg-primary py-2 px-4 text-center relative z-[60]">
+<p class="text-[10px] sm:text-xs md:text-sm font-bold text-white uppercase tracking-widest leading-tight">
+        Exclusivo para dueños de carnicerías que quieren dejar de ser esclavos de su negocio.
+    </p>
+</div>
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="flex h-16 md:h-20 items-center justify-center">
+<div class="flex items-center gap-2 md:gap-3">
+<span class="material-symbols-outlined text-primary text-3xl md:text-4xl">precision_manufacturing</span>
+<h1 class="text-lg md:text-xl font-extrabold tracking-tight uppercase text-white">Máquina del <span class="text-primary">Éxito</span></h1>
+</div>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[85vh] md:min-h-[921px] flex items-center px-4 sm:px-8 md:px-20 py-16 md:py-0" id="inicio">
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-background-dark via-background-dark/90 md:via-background-dark/80 to-transparent z-10"></div>
+<div class="hero-bg w-full h-full bg-center bg-cover scale-105"></div>
+</div>
+<div class="relative z-20 max-w-4xl mx-auto md:mx-0">
+<h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black leading-tight mb-6 text-center md:text-left text-white">
+                Máquina del Éxito: <br class="hidden sm:block"/>Convierte tu carnicería en una máquina de ganar <span class="text-primary">dinero, orden y tiempo.</span>
+</h1>
+<p class="text-base sm:text-lg md:text-xl text-slate-300 mb-8 max-w-2xl leading-relaxed text-center md:text-left mx-auto md:mx-0">
+                Deja de vender mucho para ganar poco. Implementa los sistemas que transforman un negocio caótico en una empresa rentable que no dependa 100% de que tú estés ahí.
+            </p>
+<!-- Timer -->
+<div class="flex flex-wrap justify-center md:justify-start gap-2 sm:gap-4 mb-10">
+<div class="flex flex-col items-center bg-accent-dark/40 backdrop-blur-md border border-white/10 rounded-xl p-2 sm:p-3 min-w-[60px] sm:min-w-[70px]">
+<span class="text-2xl sm:text-3xl font-black text-white leading-none" id="days">06</span>
+<span class="text-[8px] sm:text-[10px] font-bold text-primary uppercase tracking-widest mt-1">Días</span>
+</div>
+<div class="flex flex-col items-center bg-accent-dark/40 backdrop-blur-md border border-white/10 rounded-xl p-2 sm:p-3 min-w-[60px] sm:min-w-[70px]">
+<span class="text-2xl sm:text-3xl font-black text-white leading-none" id="hours">23</span>
+<span class="text-[8px] sm:text-[10px] font-bold text-primary uppercase tracking-widest mt-1">Horas</span>
+</div>
+<div class="flex flex-col items-center bg-accent-dark/40 backdrop-blur-md border border-white/10 rounded-xl p-2 sm:p-3 min-w-[60px] sm:min-w-[70px]">
+<span class="text-2xl sm:text-3xl font-black text-white leading-none" id="minutes">59</span>
+<span class="text-[8px] sm:text-[10px] font-bold text-primary uppercase tracking-widest mt-1">Minutos</span>
+</div>
+<div class="flex flex-col items-center bg-primary/20 backdrop-blur-md border border-primary/30 rounded-xl p-2 sm:p-3 min-w-[60px] sm:min-w-[70px]">
+<span class="text-2xl sm:text-3xl font-black text-white leading-none" id="seconds">39</span>
+<span class="text-[8px] sm:text-[10px] font-bold text-primary uppercase tracking-widest mt-1">Segundos</span>
+</div>
+<div class="flex flex-col justify-center ml-0 md:ml-2 w-full md:w-auto mt-4 md:mt-0 text-center md:text-left">
+<p class="text-[10px] font-bold text-white uppercase tracking-tighter">Oferta por tiempo</p>
+<p class="text-[10px] text-primary font-black uppercase tracking-tighter">Limitado</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-6 md:px-8 py-4 rounded-xl text-base md:text-lg font-bold transition-all flex items-center justify-center gap-2 w-full sm:w-auto group cta-button-animated">
+                    QUIERO ASEGURAR MI CUPO AHORA
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<span class="shimmer-effect"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Pain Points Section -->
+<section class="py-16 md:py-24 bg-zinc-900/50" id="problemas">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12 md:mb-16">
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-black mb-4">¿Te suena familiar alguna de estas situaciones?</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+<div class="p-6 md:p-8 rounded-2xl bg-zinc-900 border border-white/5 hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">payments</span>
+<h3 class="font-bold mb-2">Poca Ganancia</h3>
+<p class="text-sm text-slate-400 leading-relaxed">Vendes bien, pero no ves la ganancia al final del mes, después de pagar proveedores y sueldos, te queda lo justo.</p>
+</div>
+<div class="p-6 md:p-8 rounded-2xl bg-zinc-900 border border-white/5 hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">groups_2</span>
+<h3 class="font-bold mb-2">Caos Operativo</h3>
+<p class="text-sm text-slate-400 leading-relaxed">Vives en el caos y sientes que si no estás presente, el equipo no rinde, la merma sube y el servicio cae.</p>
+</div>
+<div class="p-6 md:p-8 rounded-2xl bg-zinc-900 border border-white/5 hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">schedule</span>
+<h3 class="font-bold mb-2">Esclavo del Negocio</h3>
+<p class="text-sm text-slate-400 leading-relaxed">Eres un "todólogo". No tienes vida fuera de la carnicería. Tu presencia es indispensable.</p>
+</div>
+<div class="p-6 md:p-8 rounded-2xl bg-zinc-900 border border-white/5 hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">trending_down</span>
+<h3 class="font-bold mb-2">Guerra de Precios</h3>
+<p class="text-sm text-slate-400 leading-relaxed">Compites por precio y sientes que si no hay ofertas, el cliente se va con el de enfrente.</p>
+</div>
+</div>
+<div class="mt-12 text-center max-w-3xl mx-auto">
+<p class="text-sm sm:text-base text-slate-400 italic px-4 mb-8">La realidad es cruda: Si tu carnicería depende de tu presencia física para funcionar, no tienes un negocio, tienes un empleo muy sacrificado.</p>
+<button class="w-full sm:w-auto bg-primary text-white px-10 py-4 md:py-5 rounded-xl font-black text-base md:text-lg uppercase tracking-wide hover:scale-105 transition-transform cta-button-animated">
+                    Quiero ser una Máquina
+                    <span class="shimmer-effect"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Program Intro Section -->
+<section class="py-16 md:py-32 border-y border-white/5 bg-background-dark relative overflow-hidden" id="programa">
+<div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+<div class="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] -z-10"></div>
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 md:mb-20">
+<span class="text-primary font-black uppercase tracking-[0.2em] text-xs sm:text-sm mb-4 block">Recupera tu Libertad</span>
+<h2 class="text-3xl sm:text-4xl lg:text-6xl font-black mb-6 leading-tight max-w-4xl mx-auto text-white">
+                    Un sistema de <span class="italic text-primary">8 semanas</span> para instalar los 5 pilares
+                </h2>
+<p class="text-slate-400 text-base sm:text-xl max-w-3xl mx-auto leading-relaxed">
+                    MÁQUINA DEL ÉXITO no es solo un curso; es un sistema de 8 semanas para instalar los 5 pilares para una empresa de alto rendimiento.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+<div class="glass-card p-8 md:p-10 rounded-2xl flex flex-col items-center text-center group hover:border-primary/40 transition-all duration-500 hover:-translate-y-2">
+<div class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-3xl transition-colors duration-500">calendar_month</span>
+</div>
+<h4 class="text-xl font-black mb-4 uppercase tracking-tight text-white">8 Semanas de Transformación</h4>
+<p class="text-slate-400 text-sm leading-relaxed">Un acompañamiento intensivo paso a paso para reestructurar tu negocio desde la raíz hasta la rentabilidad máxima.</p>
+</div>
+<div class="glass-card p-8 md:p-10 rounded-2xl flex flex-col items-center text-center group hover:border-primary/40 transition-all duration-500 hover:-translate-y-2 lg:scale-110 lg:z-10 bg-primary/5">
+<div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-3xl">architecture</span>
+</div>
+<h4 class="text-xl font-black mb-4 uppercase tracking-tight text-white">5 Pilares Estratégicos</h4>
+<p class="text-slate-200 text-sm leading-relaxed">Nuestra metodología exclusiva probada en cientos de carnicerías para garantizar orden, equipo y flujo de caja constante.</p>
+</div>
+<div class="glass-card p-8 md:p-10 rounded-2xl flex flex-col items-center text-center group hover:border-primary/40 transition-all duration-500 hover:-translate-y-2">
+<div class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-3xl transition-colors duration-500">construction</span>
+</div>
+<h4 class="text-xl font-black mb-4 uppercase tracking-tight text-white">Enfoque 100% Práctico</h4>
+<p class="text-slate-400 text-sm leading-relaxed">Sin teorías vacías. Herramientas, plantillas y estrategias listas para implementar en tu mostrador mañana mismo.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 5 Strategic Modules -->
+<section class="py-20 md:py-32 bg-background-dark overflow-hidden" id="modulos">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-20 md:mb-24">
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-black mb-4 text-white">Dividimos tu transformación en <span class="text-primary">5 módulos estratégicos:</span></h2>
+</div>
+<div class="step-path flex flex-col lg:flex-row justify-between items-start gap-12 lg:gap-8 relative">
+<div class="relative z-10 flex flex-row lg:flex-col items-start lg:items-center gap-6 lg:gap-8 flex-1 group">
+<div class="flex-shrink-0 w-12 h-12 lg:w-16 lg:h-16 rounded-full bg-background-dark border-4 border-primary flex items-center justify-center text-xl lg:text-2xl font-black text-white shadow-[0_0_20px_rgba(244,37,37,0.4)] group-hover:scale-110 transition-transform duration-300">01</div>
+<div class="text-left lg:text-center pt-1 lg:pt-0">
+<h3 class="text-xl lg:text-2xl font-black mb-3 text-white">Fundamentos</h3>
+<p class="text-sm text-slate-400 max-w-xs leading-relaxed">Construye bases sólidas para crecer sin improvisar.</p>
+</div>
+</div>
+<div class="relative z-10 flex flex-row lg:flex-col items-start lg:items-center gap-6 lg:gap-8 flex-1 group">
+<div class="flex-shrink-0 w-12 h-12 lg:w-16 lg:h-16 rounded-full bg-background-dark border-4 border-primary flex items-center justify-center text-xl lg:text-2xl font-black text-white shadow-[0_0_20px_rgba(244,37,37,0.4)] group-hover:scale-110 transition-transform duration-300">02</div>
+<div class="text-left lg:text-center pt-1 lg:pt-0">
+<h3 class="text-xl lg:text-2xl font-black mb-3 text-white">Talento</h3>
+<p class="text-sm text-slate-400 max-w-xs leading-relaxed">El sistema para atraer, capacitar y retener a un equipo que cuide tu negocio como si fuera suyo.</p>
+</div>
+</div>
+<div class="relative z-10 flex flex-row lg:flex-col items-start lg:items-center gap-6 lg:gap-8 flex-1 group">
+<div class="flex-shrink-0 w-12 h-12 lg:w-16 lg:h-16 rounded-full bg-background-dark border-4 border-primary flex items-center justify-center text-xl lg:text-2xl font-black text-white shadow-[0_0_20px_rgba(244,37,37,0.4)] group-hover:scale-110 transition-transform duration-300">03</div>
+<div class="text-left lg:text-center pt-1 lg:pt-0">
+<h3 class="text-xl lg:text-2xl font-black mb-3 text-white">Ventas</h3>
+<p class="text-sm text-slate-400 max-w-xs leading-relaxed">Multiplica tus ingresos de forma constante, sin depender de la "suerte" o del clima.</p>
+</div>
+</div>
+<div class="relative z-10 flex flex-row lg:flex-col items-start lg:items-center gap-6 lg:gap-8 flex-1 group">
+<div class="flex-shrink-0 w-12 h-12 lg:w-16 lg:h-16 rounded-full bg-background-dark border-4 border-primary flex items-center justify-center text-xl lg:text-2xl font-black text-white shadow-[0_0_20px_rgba(244,37,37,0.4)] group-hover:scale-110 transition-transform duration-300">04</div>
+<div class="text-left lg:text-center pt-1 lg:pt-0">
+<h3 class="text-xl lg:text-2xl font-black mb-3 text-white">Administración y Finanzas</h3>
+<p class="text-sm text-slate-400 max-w-xs leading-relaxed">Control total de ingresos, egresos, márgenes y mermas. Decisiones guiadas por números, no por instinto.</p>
+</div>
+</div>
+<div class="relative z-10 flex flex-row lg:flex-col items-start lg:items-center gap-6 lg:gap-8 flex-1 group">
+<div class="flex-shrink-0 w-12 h-12 lg:w-16 lg:h-16 rounded-full bg-background-dark border-4 border-primary flex items-center justify-center text-xl lg:text-2xl font-black text-white shadow-[0_0_20px_rgba(244,37,37,0.4)] group-hover:scale-110 transition-transform duration-300">05</div>
+<div class="text-left lg:text-center pt-1 lg:pt-0">
+<h3 class="text-xl lg:text-2xl font-black mb-3 text-white">Producto</h3>
+<p class="text-sm text-slate-400 max-w-xs leading-relaxed">Crea una propuesta tan irresistible que tus clientes te elijan por valor y profesionalismo, no por ser el más barato.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Offer Stack Section - Redesigned to Variation 3: Highlight List -->
+<section class="py-24 relative overflow-hidden bg-gradient-to-b from-background-dark via-background-dark/95 to-zinc-900/50" id="oferta">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(244,37,37,0.05),transparent_50%)]"></div>
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="max-w-4xl mx-auto text-center mb-20">
+<h2 class="text-3xl md:text-5xl font-black mb-8 uppercase tracking-tighter text-white">SI APROVECHAS ESTA OFERTA AHORA, RECIBIRÁS:</h2>
+<div class="h-1.5 w-24 bg-primary mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
+<div class="space-y-10">
+<!-- Highlight Item 1 -->
+<div class="flex gap-6 group">
+<div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-lg group-hover:shadow-primary/40">
+<span class="material-symbols-outlined text-3xl">groups</span>
+</div>
+<div class="flex-1">
+<h4 class="text-2xl md:text-3xl font-black text-white mb-2 leading-tight uppercase tracking-tight">8 Semanas de Mentoría</h4>
+<p class="text-slate-400 text-base md:text-lg leading-relaxed">Sesiones en vivo con Elbio Prida y expertos en Coaching Administrativo y de Talento. Soluciones prácticas para tus problemas reales.</p>
+</div>
+</div>
+<!-- Highlight Item 2 -->
+<div class="flex gap-6 group">
+<div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-lg group-hover:shadow-primary/40">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<div class="flex-1">
+<h4 class="text-2xl md:text-3xl font-black text-white mb-2 leading-tight uppercase tracking-tight">Plataforma de Estudio</h4>
+<p class="text-slate-400 text-base md:text-lg leading-relaxed">Acceso de por vida a las grabaciones. Repasa a tu ritmo, cuando quieras, desde cualquier dispositivo.</p>
+</div>
+</div>
+</div>
+<div class="space-y-10">
+<!-- Highlight Item 3 -->
+<div class="flex gap-6 group">
+<div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-lg group-hover:shadow-primary/40">
+<span class="material-symbols-outlined text-3xl">forum</span>
+</div>
+<div class="flex-1">
+<h4 class="text-2xl md:text-3xl font-black text-white mb-2 leading-tight uppercase tracking-tight">Comunidad VIP</h4>
+<p class="text-slate-400 text-base md:text-lg leading-relaxed">Un año entero de soporte y networking con otros dueños de carnicerías que comparten tus mismos retos y ambiciones.</p>
+</div>
+</div>
+<!-- Highlight Item 4 -->
+<div class="flex gap-6 group">
+<div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-lg group-hover:shadow-primary/40">
+<span class="material-symbols-outlined text-3xl">table_view</span>
+</div>
+<div class="flex-1">
+<h4 class="text-2xl md:text-3xl font-black text-white mb-2 leading-tight uppercase tracking-tight">Pack de Plantillas</h4>
+<p class="text-slate-400 text-base md:text-lg leading-relaxed">Hojas de cálculo listas para usar (Caja, Margen y Merma). Control total aunque no seas bueno con los números.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-20 text-center">
+<button class="w-full sm:w-auto bg-primary text-white px-12 py-5 rounded-2xl font-black text-lg md:text-xl uppercase tracking-widest cta-button-animated shadow-2xl shadow-primary/40">
+                QUIERO ACCESO INMEDIATO AL SISTEMA
+                <span class="shimmer-effect"></span>
+</button>
+</div>
+</div>
+<!-- Redesigned Bonuses Section -->
+<div class="relative py-20 px-4 sm:px-0 bg-zinc-900/30 rounded-[3rem] overflow-hidden mt-12">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(244,37,37,0.1),transparent_70%)]"></div>
+<div class="relative z-10 text-center mb-20 md:mb-32">
+<h3 class="text-4xl md:text-7xl font-black uppercase tracking-tighter text-white mb-6">¡Bonos incluidos <br class="md:hidden"/> <span class="text-primary italic">TOTALMENTE GRATIS!</span></h3>
+<p class="text-slate-400 max-w-2xl mx-auto font-medium text-lg">Queremos que estés 100% tranquilo con tu decisión y tengas todas las herramientas para triunfar.</p>
+</div>
+<div class="max-w-6xl mx-auto bonus-grid">
+<!-- Bonus 1 -->
+<div class="glass-float stagger-1 relative p-8 md:p-12 rounded-[2.5rem] overflow-hidden">
+<span class="bonus-number">01</span>
+<div class="relative z-10">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500">
+<span class="material-symbols-outlined text-3xl">troubleshoot</span>
+</div>
+<div class="flex flex-col">
+<h4 class="text-xl md:text-2xl font-black text-white uppercase tracking-tight leading-tight">Análisis y <br/> Diagnóstico</h4>
+</div>
+</div>
+<div class="inline-block bg-primary px-4 py-1.5 rounded-full text-[11px] font-black text-white uppercase tracking-[0.2em] shadow-lg shadow-primary/30 mb-6">
+                                VALOR: $500 - TOTALMENTE GRATIS
+                            </div>
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Detecta dónde pierdes rentabilidad y cuáles son los 3 cuellos de botella que frenan tu negocio hoy.</p>
+</div>
+</div>
+<!-- Bonus 2 -->
+<div class="glass-float stagger-2 relative p-8 md:p-12 rounded-[2.5rem] overflow-hidden">
+<span class="bonus-number">02</span>
+<div class="relative z-10">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center text-primary transition-all duration-500">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<div class="flex flex-col">
+<h4 class="text-xl md:text-2xl font-black text-white uppercase tracking-tight leading-tight">Entrenamiento <br/> De Patrón a Líder</h4>
+</div>
+</div>
+<div class="inline-block bg-primary px-4 py-1.5 rounded-full text-[11px] font-black text-white uppercase tracking-[0.2em] shadow-lg shadow-primary/30 mb-6">
+                                VALOR: $500 - TOTALMENTE GRATIS
+                            </div>
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Sistema para que tu equipo trabaje con orden y compromiso sin que tú tengas que estar encima.</p>
+</div>
+</div>
+<!-- Bonus 3 -->
+<div class="glass-float stagger-3 relative p-8 md:p-12 rounded-[2.5rem] overflow-hidden">
+<span class="bonus-number">03</span>
+<div class="relative z-10">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center text-primary transition-all duration-500">
+<span class="material-symbols-outlined text-3xl">rocket_launch</span>
+</div>
+<div class="flex flex-col">
+<h4 class="text-xl md:text-2xl font-black text-white uppercase tracking-tight leading-tight">Método <br/> Carnicería Viral</h4>
+</div>
+</div>
+<div class="inline-block bg-primary px-4 py-1.5 rounded-full text-[11px] font-black text-white uppercase tracking-[0.2em] shadow-lg shadow-primary/30 mb-6">
+                                VALOR: $700 - TOTALMENTE GRATIS
+                            </div>
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Aprende a atraer clientes con redes sociales y anuncios sin necesidad de bajar tus precios para vender.</p>
+</div>
+</div>
+<!-- Bonus 4 -->
+<div class="glass-float stagger-4 relative p-8 md:p-12 rounded-[2.5rem] overflow-hidden">
+<span class="bonus-number">04</span>
+<div class="relative z-10">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center text-primary transition-all duration-500">
+<span class="material-symbols-outlined text-3xl">forum</span>
+</div>
+<div class="flex flex-col">
+<h4 class="text-xl md:text-2xl font-black text-white uppercase tracking-tight leading-tight">Sesiones de <br/> Coaching</h4>
+</div>
+</div>
+<div class="inline-block bg-primary px-4 py-1.5 rounded-full text-[11px] font-black text-white uppercase tracking-[0.2em] shadow-lg shadow-primary/30 mb-6">
+                                VALOR: $250 - TOTALMENTE GRATIS
+                            </div>
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Resolución de dudas en vivo para que pases de la teoría a la acción sin trabas semanales.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Early Bird Bonus -->
+<section class="py-12 bg-white text-background-dark">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8">
+<div class="flex flex-col sm:flex-row items-center gap-4 md:gap-6 text-center sm:text-left">
+<div class="h-16 w-16 sm:h-20 sm:w-20 bg-primary rounded-full flex items-center justify-center animate-bounce shrink-0">
+<span class="material-symbols-outlined text-white text-3xl sm:text-4xl">timer</span>
+</div>
+<div>
+<h4 class="text-xl sm:text-2xl font-black uppercase tracking-tighter leading-tight">ATENCIÓN: BONO 24 HRS</h4>
+<p class="font-bold text-slate-600 uppercase text-[10px] sm:text-sm tracking-widest">Carnicero Pro</p>
+</div>
+</div>
+<div class="text-center md:text-left max-w-md">
+<p class="text-sm font-medium">Entrenamiento estandarizado para que tus empleados atiendan y trabajen como profesionales de alto nivel.</p>
+</div>
+<button class="w-full sm:w-auto bg-primary text-white px-8 py-3 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform cta-button-animated">ESTOY LISTO<span class="shimmer-effect"></span></button>
+</div>
+</div>
+</section>
+<!-- Guarantees -->
+<section class="py-16 md:py-24 bg-background-dark">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center mb-12">
+<h3 class="text-2xl md:text-3xl font-black text-white uppercase tracking-tighter">Queremos que estés 100% tranquilo con tu decisión:</h3>
+</div>
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+<div class="bg-zinc-900 p-8 md:p-10 rounded-2xl md:rounded-3xl border border-white/5">
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-primary text-4xl md:text-5xl shrink-0">verified_user</span>
+<h3 class="text-xl md:text-2xl font-black text-white">Garantía de Satisfacción (7 días)</h3>
+</div>
+<p class="text-sm md:text-base text-slate-400 italic leading-relaxed">"Entra, mira el contenido, conoce la comunidad. Si no es lo que esperabas, te devolvemos el 100% de tu dinero. Sin preguntas."</p>
+</div>
+<div class="bg-zinc-900 p-8 md:p-10 rounded-2xl md:rounded-3xl border border-white/5">
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-primary text-4xl md:text-5xl shrink-0">task_alt</span>
+<h3 class="text-xl md:text-2xl font-black text-white">Garantía de Resultados</h3>
+</div>
+<p class="text-sm md:text-base text-slate-400 italic leading-relaxed">"Si tras 8 semanas aplicando el sistema (con tareas hechas y asistencia) no ves avances, tendrás una sesión 1:1 estratégica con Elbio Prida para destrabar tu caso personalmente."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bio Section -->
+<section class="py-16 md:py-24 px-4 sm:px-8 md:px-20 bg-background-light dark:bg-[#1f1616]" id="bio">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+<div class="relative max-w-lg mx-auto lg:mx-0">
+<div class="aspect-[4/5] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl">
+<div class="w-full h-full bg-center bg-cover" style='background-image: url("https://pzazphhmyomyechreizy.supabase.co/storage/v1/object/public/Elbio%20Maquina%20del%20Exito/Expert/Generated%20Image%20March%2017,%202026%20-%205_22PM.png");'></div>
+</div>
+</div>
+<div class="text-center lg:text-left">
+<h2 class="text-primary font-bold tracking-widest uppercase text-xs sm:text-sm mb-4">Mi propósito no es enseñar teoría</h2>
+<h3 class="text-3xl sm:text-4xl md:text-5xl font-black mb-6 md:mb-8 leading-tight text-white">Soy Elbio Prida y no nací siendo consultor de negocios, primero fui carnicero.</h3>
+<div class="space-y-6 text-base sm:text-lg text-slate-300 leading-relaxed">
+<blockquote class="border-l-4 border-primary pl-6 py-2 mb-8 text-left">
+<p class="text-xl sm:text-2xl font-bold italic text-white leading-tight underline decoration-primary/30 underline-offset-8">
+                            "No alcanza con vender bien si el negocio no está ordenado por dentro. El verdadero cambio viene cuando tenés sistemas que funcionan con vos y sin vos."
+                        </p>
+</blockquote>
+<p>Desde chico pasé horas en la carnicería familiar, viendo cómo el negocio se movía entre clientes, proveedores, precios y decisiones constantes. Con los años me convertí en dueño de una cadena de carnicerías, aprendiendo a fuerza de laburo y errores reales lo que hoy muchos dueños sienten: que vender no alcanza si no tenés control.</p>
+<p>Todo lo que enseño viene de mi propia experiencia en carne y hueso, y lo repito con otros carniceros porque sabe que no hay atajos: hay orden.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-24 md:py-32 bg-background-light dark:bg-background-dark relative overflow-hidden" id="precios">
+<div class="absolute top-0 right-0 w-1/2 h-full bg-primary/5 blur-[120px] -z-10 transform translate-x-1/4"></div>
+<div class="absolute bottom-0 left-0 w-1/3 h-1/2 bg-primary/10 blur-[100px] -z-10 transform -translate-x-1/4"></div>
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="max-w-5xl mx-auto glassmorphism-dark premium-glow rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 relative overflow-hidden animated-glow-border">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/20 rounded-full blur-3xl"></div>
+<div class="relative z-10 text-center mb-12 md:mb-16">
+<div class="inline-flex items-center gap-2 bg-primary px-6 md:px-10 py-2.5 rounded-full mb-8 transform -rotate-1 shadow-xl shadow-primary/20">
+<span class="material-symbols-outlined text-white text-sm">stars</span>
+<span class="text-white text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] whitespace-nowrap">Oferta Exclusiva Limitada</span>
+</div>
+<h2 class="text-4xl md:text-6xl font-black mb-6 tracking-tighter text-white">Invierte en tu Libertad</h2>
+<p class="text-base md:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                        Todo el sistema completo, mentorías y bonos por una fraction de su valor real. El paso definitivo para automatizar tu rentabilidad.
+                    </p>
+</div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 flex flex-col justify-center text-center lg:text-left">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-center lg:justify-start gap-3 text-slate-500 mb-1">
+<span class="text-lg md:text-xl font-medium line-through">Costo total: $2,500</span>
+<span class="bg-white/10 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Ahorra $1,000</span>
+</div>
+<div class="flex flex-wrap items-baseline justify-center lg:justify-start gap-3">
+<span class="text-7xl md:text-9xl font-black text-white tracking-tighter leading-none">$1,500</span>
+<span class="text-2xl md:text-3xl font-bold text-slate-500 uppercase">USD</span>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-center lg:justify-start gap-3">
+<div class="h-2 w-2 rounded-full bg-primary animate-ping"></div>
+<p class="text-primary font-black text-sm md:text-lg uppercase tracking-widest">EXCLUSIVO HOY PARA TI</p>
+</div>
+</div>
+<div class="hidden lg:block lg:col-span-1 h-32 w-px bg-gradient-to-b from-transparent via-white/10 to-transparent"></div>
+<div class="lg:col-span-4 bg-white/5 border border-white/10 rounded-2xl p-8 text-center lg:text-left backdrop-blur-sm">
+<p class="text-slate-400 text-xs md:text-sm font-bold uppercase tracking-widest mb-4">Plan Flexible</p>
+<div class="flex flex-col gap-1 mb-4">
+<div class="text-3xl md:text-4xl font-black text-white">$300 <span class="text-sm font-normal text-slate-500">USD</span></div>
+<p class="text-primary font-bold text-xs">x 6 semanas</p>
+</div>
+<div class="flex items-center justify-center lg:justify-start gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">payments</span>
+<p class="text-xs">Financiación semanal disponible</p>
+</div>
+</div>
+</div>
+<div class="relative z-10 mt-12 md:mt-16 flex flex-col sm:flex-row gap-4">
+<button class="flex-[3] py-6 bg-primary text-white font-black rounded-2xl text-xl md:text-2xl uppercase tracking-widest hover:bg-red-600 transition-all shadow-2xl shadow-primary/40 cta-button-animated">
+                        QUIERO SER PARTE AHORA
+                        <span class="shimmer-effect"></span>
+</button>
+<button class="flex-[1] py-6 border border-white/20 text-white font-bold rounded-2xl uppercase tracking-widest hover:bg-white/5 transition-all text-sm md:text-base group cta-button-animated secondary-pulse inline-flex px-6">
+<span class="flex items-center justify-center gap-3 w-full">
+<span class="material-symbols-outlined text-primary group-hover:rotate-12 transition-transform">support_agent</span>
+<span class="uppercase tracking-widest">Hablar con soporte</span>
+</span>
+<span class="shimmer-effect"></span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-16 md:py-24 bg-background-dark/80" id="testimonios">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12 md:mb-16">
+<h2 class="text-3xl md:text-4xl font-black mb-4 text-white">Sus negocios y empresas ya son una <span class="text-primary">máquina de éxito</span></h2>
+<p class="text-sm md:text-base text-slate-400">Escucha los resultados de quienes ya transformaron su carnicería.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+<div class="bg-zinc-900 p-3 md:p-4 rounded-2xl md:rounded-3xl border border-white/5 overflow-hidden">
+<div class="aspect-video w-full rounded-xl md:rounded-2xl overflow-hidden bg-black">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+</div>
+</div>
+<div class="bg-zinc-900 p-3 md:p-4 rounded-2xl md:rounded-3xl border border-white/5 overflow-hidden">
+<div class="aspect-video w-full rounded-xl md:rounded-2xl overflow-hidden bg-black">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+</div>
+</div>
+<div class="bg-zinc-900 p-3 md:p-4 rounded-2xl md:rounded-3xl border border-white/5 overflow-hidden">
+<div class="aspect-video w-full rounded-xl md:rounded-2xl overflow-hidden bg-black">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-16 md:py-24 border-t border-white/5 bg-background-dark">
+<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+<h2 class="text-2xl md:text-3xl font-black text-center mb-10 text-white uppercase">Preguntas Frecuentes</h2>
+<div class="space-y-4">
+<div class="bg-zinc-900/50 p-6 rounded-2xl border border-white/5">
+<h4 class="font-bold text-sm sm:text-base mb-2 flex items-center justify-between gap-4 text-white uppercase">1) ¿Cómo funciona el acceso? <span class="material-symbols-outlined text-primary shrink-0">add</span></h4>
+<p class="text-xs sm:text-sm text-slate-400">Recibirás acceso inmediato a la plataforma de estudio y los cronogramas de mentorías en vivo por email.</p>
+</div>
+<div class="bg-zinc-900/50 p-6 rounded-2xl border border-white/5">
+<h4 class="font-bold text-sm sm:text-base mb-2 flex items-center justify-between gap-4 text-white uppercase">2) ¿Qué pasa si no sé usar Excel? <span class="material-symbols-outlined text-primary shrink-0">add</span></h4>
+<p class="text-xs sm:text-sm text-slate-400">Nuestras plantillas están automatizadas para que solo cargues datos básicos. Son fáciles e intuitivas.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-10 md:py-16 bg-primary">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+<h2 class="text-3xl sm:text-4xl lg:text-6xl font-black text-white mb-6 leading-tight">¿Estás listo para dejar de ser un esclavo?</h2>
+<p class="text-white/80 text-base md:text-lg max-w-2xl mx-auto mb-10">No pierdas más tiempo y dinero. Empieza hoy mismo tu camino hacia una carnicería rentable y automatizada.</p>
+<button class="border-2 border-white text-white px-10 py-4 rounded-xl font-black text-base md:text-lg uppercase tracking-widest hover:bg-white hover:text-primary transition-all duration-300">ASEGURA TU LUGAR AHORA</button>
+</div>
+</section>
+</main>
+</body>
+</html>
